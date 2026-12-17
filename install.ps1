@@ -1,4 +1,4 @@
-﻿# install.ps1: 将 Gemini-Codex-bridge 一键还原到当前用户的 %USERPROFILE%\.gemini\ 目录
+﻿# install.ps1: 将 Gemini-Codex-Bridge 一键还原到当前用户的 %USERPROFILE%\.gemini\ 目录
 # 用法:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 #   powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -DryRun

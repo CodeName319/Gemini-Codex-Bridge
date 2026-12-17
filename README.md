@@ -1,4 +1,4 @@
-# Gemini-Codex-bridge
+# Gemini-Codex-Bridge
 
 让 **Antigravity（Gemini）作为总指挥**，通过本地 **OpenAI Codex CLI** 自动调度 **GPT** 协同开发、代码终审、联网查资料与出图的轻量化 Windows 协作套件。
 
@@ -42,7 +42,7 @@
 ## 目录结构
 
 ```text
-Gemini-Codex-bridge/
+Gemini-Codex-Bridge/
 ├── bin/
 │   └── use-gpt.ps1                          # Windows PowerShell 调度脚本
 ├── skills/
@@ -80,8 +80,8 @@ Gemini-Codex-bridge/
 ### 1. 克隆仓库
 
 ```powershell
-git clone https://github.com/CodeName319/Gemini-Codex-bridge.git
-cd Gemini-Codex-bridge
+git clone https://github.com/CodeName319/Gemini-Codex-Bridge.git
+cd Gemini-Codex-Bridge
 ```
 
 ### 2. 一键安装
