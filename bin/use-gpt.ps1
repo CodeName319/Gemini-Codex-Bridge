@@ -210,8 +210,8 @@ switch ($cmd) {
         try {
             Invoke-GptRun -Name 'check' -CodexArgs @(
                 'exec', '-m', $WORK, '-c', 'model_reasoning_effort=low',
-                '-s', 'read-only', '--skip-git-repo-check', '--ephemeral',
-                '-C', $tmpDir
+                '-c', 'approval_policy=never', '-s', 'read-only',
+                '--skip-git-repo-check', '--ephemeral', '-C', $tmpDir
             ) -PromptText '只回复这一句：GPT 已接通'
         } finally {
             Remove-Item -LiteralPath $tmpDir -Recurse -Force -ErrorAction SilentlyContinue
@@ -231,6 +231,7 @@ switch ($cmd) {
         try {
             Invoke-GptRun -Name 'resume' -CodexArgs @(
                 'exec', 'resume', '-m', $WORK, '-c', $EFFORT,
+                '-c', 'approval_policy=never',
                 '-c', 'sandbox_mode=workspace-write', $sessionId
             ) -PromptText "$extra`n$RULES"
         } finally {
@@ -260,7 +261,7 @@ switch ($cmd) {
             $reviewPrompt = if ($extra) { "$REVIEW_ASK`n$extra" } else { $REVIEW_ASK }
             Invoke-GptRun -Name 'review' -CodexArgs @(
                 'exec', '-m', $REVIEW, '-c', $EFFORT,
-                '-s', 'read-only', '-C', '.'
+                '-c', 'approval_policy=never', '-s', 'read-only', '-C', '.'
             ) -PromptText $reviewPrompt
         } finally {
             Pop-Location
@@ -277,8 +278,8 @@ switch ($cmd) {
         }
         $imgPrompt = "用图片生成能力出图，每个画面 2 到 3 版，存进 ./images/，文件名用英文。`n中文交回每张图的路径和一句说明。画面要求：$req"
         Invoke-GptRun -Name 'image' -CodexArgs @(
-            'exec', '-m', $REVIEW, '-s', 'workspace-write',
-            '--skip-git-repo-check', '-C', $workDir
+            'exec', '-m', $REVIEW, '-c', 'approval_policy=never',
+            '-s', 'workspace-write', '--skip-git-repo-check', '-C', $workDir
         ) -PromptText $imgPrompt
     }
 
@@ -292,8 +293,8 @@ switch ($cmd) {
         }
         $resPrompt = "上网查资料回答问题：多个来源互相核对，结论附网址，查不到就直说。`n中文交回，先写结论。问题：$question"
         Invoke-GptRun -Name 'research' -CodexArgs @(
-            '--search', 'exec', '-m', $REVIEW, '-s', 'workspace-write',
-            '--skip-git-repo-check', '-C', $workDir
+            '--search', 'exec', '-m', $REVIEW, '-c', 'approval_policy=never',
+            '-s', 'workspace-write', '--skip-git-repo-check', '-C', $workDir
         ) -PromptText $resPrompt
     }
 
@@ -310,8 +311,8 @@ switch ($cmd) {
         }
         Invoke-GptRun -Name 'work' -CodexArgs @(
             'exec', '-m', $WORK, '-c', $EFFORT,
-            '-s', 'workspace-write', '--skip-git-repo-check',
-            '-C', $workDir
+            '-c', 'approval_policy=never', '-s', 'workspace-write',
+            '--skip-git-repo-check', '-C', $workDir
         ) -PromptText "$task`n$RULES"
     }
 }
